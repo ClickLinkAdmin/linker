@@ -175,7 +175,7 @@ function ViewerPage() {
 }
 
 function App() {
-  return (<BrowserRouter><Routes>
+  return (<BrowserRouter basename="/linker"><Routes>
     <Route path="/" element={<LoginPage />} />
     <Route path="/login" element={<LoginPage />} />
     <Route path="/signup" element={<SignupPage />} />

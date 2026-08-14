@@ -1,23 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Single Page Application</title>
-  <script type="text/javascript">
-    // GitHub Pages SPA redirect fix
-    var path = window.location.pathname;
-    if (path !== '/' && !path.startsWith('/linker/')) {
-      window.location.replace('/linker/' + path.slice(1));
-    } else if (path === '/') {
-      // Redirect to login by default
-      window.location.replace('/linker/login');
-    } else {
-      // If already under /linker/, serve index.html
-      window.location.replace('/linker/index.html');
-    }
+  <meta charset="utf-8" />
+  <title>Redirect</title>
+  <script>
+    (function() {
+      var redirect = sessionStorage.redirect;
+      delete sessionStorage.redirect;
+      if (redirect && redirect !== location.href) {
+        history.replaceState(null, null, redirect);
+      }
+    })();
   </script>
 </head>
 <body>
-  <p>Redirecting to the application...</p>
+  <h1>Redirecting...</h1>
+  <script>
+    var path = window.location.pathname;
+    var base = '/linker/';
+    var index = base + 'index.html';
+    sessionStorage.redirect = window.location.href;
+    if (path === base) {
+      window.location.replace(index);
+    } else {
+      window.location.replace(base);
+    }
+  </script>
 </body>
 </html>
